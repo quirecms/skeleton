@@ -24,6 +24,8 @@ services:
       APP_ENV: "${APP_ENV:-dev}"
       # Emails go to Mailpit; read them at the address "docker compose port mailer 8025" shows.
       MAILER_DSN: smtp://mailer:1025
+      # Moves Quire's clock by this many seconds (dev only): the browser tests run the demo site at one date
+      QUIRE_CLOCK_OFFSET: "${QUIRE_CLOCK_OFFSET:-}"
     extra_hosts:
       # Ensure that host.docker.internal is correctly defined on Linux
       - host.docker.internal:host-gateway
@@ -46,6 +48,7 @@ services:
     environment:
       APP_ENV: "${APP_ENV:-dev}"
       MAILER_DSN: smtp://mailer:1025
+      QUIRE_CLOCK_OFFSET: "${QUIRE_CLOCK_OFFSET:-}"
 
 ###> doctrine/doctrine-bundle ###
   database:
